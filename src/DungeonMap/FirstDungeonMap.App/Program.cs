@@ -1,3 +1,4 @@
+using System.Data;
 using FirstDungeonMap.App.UI;
 using FirstDungeonMap.Core.Maps;
 
@@ -5,8 +6,8 @@ namespace FirstDungeonMap.App;
 
 public static class Program
 {
-    private const int PlayerX = 2;
-    private const int PlayerY = 2;
+    private const int PlayerX = 10;
+    private const int PlayerY = 1;
 
     public static void Main()
     {
@@ -41,35 +42,68 @@ public static class Program
             { '#', '#', '#', '#', '#' }
         };
 
+        for (int row=0; row<map.GetLength(0); row++) {
+            for (int col=0; col<map.GetLength(1); col++)
+            {
+                Console.Write(map[row, col]);
+            }
+            Console.Write($"\n");
+        }
+
         // TODO: wyświetl mapę wierszami za pomocą dwóch pętli.
-        Console.WriteLine($"Mapa ma {map.GetLength(0)} wiersze i {map.GetLength(1)} kolumn.");
+        Console.WriteLine($"Mapa ma {map.GetLength(0)} wiersze i {map.GetLength(1)} kolumn. Symbol w polu x=3, y=1: '{map[1, 3]}'");
     }
 
     private static void Task2()
     {
-        char[,] map = new char[7, 12];
-        // TODO: wypełnij krawędzie '#', a wnętrze '.'.
+        const char wall = '#';
+        const char floor = '.';
+        const int width = 20;
+        const int height = 4;
+
+        char[,] map = new char[height, width];
+
+        for(int row=0; row<height; row++){
+            for(int col=0; col<width; col++){
+                if(row==0 || row==height-1 || col==0 || col==width-1){
+                    Console.Write(wall);
+                } else {
+                    Console.Write(floor);
+                }
+            }
+            Console.Write($"\n");
+        }
+
         MapRenderer.Print(map);
     }
 
     private static void Task3()
     {
         char[,] map = DungeonMap.Create(12, 7);
-        // TODO: dodaj wyjście, skarb i przeszkody.
+        map[1, 10] = '>';
+        map[4, 8] = '$';
+        map[3, 3] = '#';
+        map[2, 3] = '#';
+        map[1, 3] = '#';
+
+        
         MapRenderer.Print(map);
+        MapRenderer.PrintLegend();
     }
 
     private static void Task4()
     {
         char[,] map = DungeonMap.CreateSample();
-        // TODO: wyświetl '@' jako nakładkę, nie zapisując go do mapy.
+        
         MapRenderer.Print(map, PlayerX, PlayerY);
+        Console.WriteLine($"{map[PlayerY, PlayerX]}");
+        Console.WriteLine($"{map[1, 10]}");
     }
 
     private static void Task5()
     {
         char[,] map = DungeonMap.CreateSample();
-        int[,] coordinates = { { 2, 2 }, { 0, 0 }, { 20, 3 }, { 10, 5 } };
+        int[,] coordinates = {{ 0, 0 }, { 20, 3 }, { 10, 5 }, { -1, 2 }, { 2, -1 }, { 3, 12 }};
 
         for (int i = 0; i < coordinates.GetLength(0); i++)
         {
@@ -83,7 +117,13 @@ public static class Program
     {
         char[,] map = DungeonMap.CreateSample();
         MapRenderer.Print(map, PlayerX, PlayerY);
-        Console.WriteLine("TODO: uzupełnij raport mapy.");
+        Console.WriteLine($"Ściany: {DungeonMap.CountSymbol(map, '#')}");
+        Console.WriteLine($"Podłoga: {DungeonMap.CountSymbol(map, '.')}");
+        Console.WriteLine($"Skarby: {DungeonMap.CountSymbol(map, '$')}");
+        int exitX;
+        int exitY;
+        DungeonMap.TryFindSymbol(map, '>', out exitX, out exitY);
+        Console.WriteLine($"Wyjście: x={exitX}, y={exitY}");
     }
 
     private static void Task7()
