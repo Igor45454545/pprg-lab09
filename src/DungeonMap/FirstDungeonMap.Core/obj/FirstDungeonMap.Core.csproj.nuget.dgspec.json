@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "Z:\\PPRG\\PPRG_Lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj": {}
+    "C:\\dev\\pprg-lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj": {}
   },
   "projects": {
-    "Z:\\PPRG\\PPRG_Lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj": {
+    "C:\\dev\\pprg-lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "Z:\\PPRG\\PPRG_Lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
+        "projectUniqueName": "C:\\dev\\pprg-lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
         "projectName": "FirstDungeonMap.Core",
-        "projectPath": "Z:\\PPRG\\PPRG_Lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
-        "packagesPath": "C:\\Users\\s38440\\.nuget\\packages\\",
-        "outputPath": "Z:\\PPRG\\PPRG_Lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\obj\\",
+        "projectPath": "C:\\dev\\pprg-lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
+        "packagesPath": "C:\\Users\\Igor\\.nuget\\packages\\",
+        "outputPath": "C:\\dev\\pprg-lab09\\src\\DungeonMap\\FirstDungeonMap.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\s38440\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Igor\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

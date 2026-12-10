@@ -1,13 +1,14 @@
 using System.Data;
 using FirstDungeonMap.App.UI;
 using FirstDungeonMap.Core.Maps;
+using FirstDungeonMap.Core;
 
 namespace FirstDungeonMap.App;
 
-public static class Program
+public class Program
 {
-    private const int PlayerX = 10;
-    private const int PlayerY = 1;
+    DungeonMap map = new DungeonMap(12, 7);
+    Player player = new Player("Ada", 2, 2);
 
     public static void Main()
     {
@@ -95,9 +96,9 @@ public static class Program
     {
         char[,] map = DungeonMap.CreateSample();
         
-        MapRenderer.Print(map, PlayerX, PlayerY);
-        Console.WriteLine($"{map[PlayerY, PlayerX]}");
-        Console.WriteLine($"{map[1, 10]}");
+        // MapRenderer.Print(map, PlayerX, PlayerY);
+        // Console.WriteLine($"{map[PlayerY, PlayerX]}");
+        // Console.WriteLine($"{map[1, 10]}");
     }
 
     private static void Task5()
@@ -109,14 +110,14 @@ public static class Program
         {
             int x = coordinates[i, 0];
             int y = coordinates[i, 1];
-            Console.WriteLine($"({x}, {y}) -> wewnątrz: {DungeonMap.IsInside(map, x, y)}, dostępne: {DungeonMap.IsWalkable(map, x, y)}");
+            // Console.WriteLine($"({x}, {y}) -> wewnątrz: {DungeonMap.IsInside(x, y)}, dostępne: {DungeonMap.IsWalkable(x, y)}");
         }
     }
 
     private static void Task6()
     {
         char[,] map = DungeonMap.CreateSample();
-        MapRenderer.Print(map, PlayerX, PlayerY);
+        // MapRenderer.Print(map, PlayerX, PlayerY);
         Console.WriteLine($"Ściany: {DungeonMap.CountSymbol(map, '#')}");
         Console.WriteLine($"Podłoga: {DungeonMap.CountSymbol(map, '.')}");
         Console.WriteLine($"Skarby: {DungeonMap.CountSymbol(map, '$')}");
@@ -130,7 +131,7 @@ public static class Program
     {
         char[,] map = DungeonMap.CreateSample();
         // TODO: zaprojektuj własną mapę projektu.
-        MapRenderer.Print(map, PlayerX, PlayerY);
+        // MapRenderer.Print(map, PlayerX, PlayerY);
         MapRenderer.PrintLegend();
     }
 }

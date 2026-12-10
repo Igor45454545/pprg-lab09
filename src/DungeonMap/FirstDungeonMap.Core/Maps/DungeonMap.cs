@@ -1,7 +1,38 @@
+using FirstDungeonMap.Core.Game;
+
 namespace FirstDungeonMap.Core.Maps;
 
-public static class DungeonMap
+public class DungeonMap
 {
+    private readonly char[,] fields;
+    public int Width => fields.GetLength(1);
+    public int Height => fields.GetLength(0);
+
+    public DungeonMap(int width = 10, int height = 10)
+    {
+        width = Math.Max(width, 3);
+        height = Math.Max(height, 3);
+
+        fields = new char[height, width];
+
+        for (int y=0; y<Height; y++)
+        for (int x=0; x<Width; x++)
+            fields[y, x] = IsInside(x, y)? '#' : '.';
+    }
+
+    public static void Print(DungeonGame game)
+    {
+        for (int y = 0; y < game.Map.Height; y++)
+        {
+            for (int x = 0; x < game.Map.Width; x++)
+            {
+                bool isPlayer = x == game.Player.X && y == game.Player.Y;
+                Console.Write(isPlayer ? '@' : game.Map.GetField(x, y));
+            }
+            Console.WriteLine();
+        }
+    }
+
     public static char[,] Create(int width, int height)
     {
         char[,] map = new char[height, width];
@@ -36,16 +67,25 @@ public static class DungeonMap
         map[4, 8] = '$';
         return map;
     }
-
-    public static bool IsInside(char[,] map, int x, int y)
+    public char GetField(int x, int y)
     {
-        // TODO: sprawdź cztery granice przed odczytem map[y, x].
-        return 0 <= x && x < map.GetLength(0) && 0 <= y && y < map.GetLength(1);
+        return IsInside(x, y) ? fields[y, x] : '#';
     }
 
-    public static bool IsWalkable(char[,] map, int x, int y)
+    public void SetField(int x, int y, char symbol)
     {
-        return IsInside(map, x, y) && map[y, x] != '#';
+        if (IsInside(x, y))
+            fields[y, x] = symbol;
+    }
+    public bool IsInside(int x, int y)
+    {
+        // TODO: sprawdź cztery granice przed odczytem map[y, x].
+        return 0 <= x && x < Width && 0 <= y && y < Height;
+    }
+
+    public bool IsWalkable(int x, int y)
+    {
+        return IsInside(x, y) && fields[y, x] != '#';
     }
 
     public static int CountSymbol(char[,] map, char symbol)

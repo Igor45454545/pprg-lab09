@@ -10,3 +10,15 @@ z:\PPRG\PPRG_Lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDu
 z:\PPRG\PPRG_Lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\refint\FirstDungeonMap.Core.dll
 z:\PPRG\PPRG_Lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.pdb
 Z:\PPRG\PPRG_Lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\ref\FirstDungeonMap.Core.dll
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\bin\Debug\net10.0\FirstDungeonMap.Core.deps.json
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\bin\Debug\net10.0\FirstDungeonMap.Core.dll
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\bin\Debug\net10.0\FirstDungeonMap.Core.pdb
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.AssemblyInfoInputs.cache
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.AssemblyInfo.cs
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.csproj.CoreCompileInputs.cache
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.sourcelink.json
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.dll
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\refint\FirstDungeonMap.Core.dll
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\FirstDungeonMap.Core.pdb
+C:\dev\pprg-lab09\src\DungeonMap\FirstDungeonMap.Core\obj\Debug\net10.0\ref\FirstDungeonMap.Core.dll
